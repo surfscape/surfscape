@@ -30,7 +30,7 @@
                 {{ activeMainCategory.data.navigation.subnav.label or "Overview" }}
             </a>
             {% for subItem in subNavLinks %}
-                {% if not subItem.data.pagination %}
+                {% if not subItem.data.pagination and subItem.data.excludeNav != true %}
                     <a 
                        href="{{ subItem.url | url }}#project-nav"
                        {% if subItem.url == page.url %}aria-current="page"{% endif %}>

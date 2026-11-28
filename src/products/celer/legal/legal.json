@@ -1,0 +1,8 @@
+{
+    "parent": "Celer",
+    "excludeNav": true,
+    "hero": {
+        "banner": false,
+        "actions": false
+    }
+}
