@@ -145,7 +145,7 @@ ol>li>p+p {
   gap: 1rem;
 }
 
-.page-header>.page-header-container picture {
+.page-header>.page-header-container picture, .page-header>.page-header-container>img {
   max-width: 500px;
   flex-shrink: 1;
 }

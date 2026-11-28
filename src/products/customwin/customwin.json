@@ -1,3 +1,5 @@
 {
-    "banner": "customwin_pr.png"
+    "hero": {
+        "banner": "customwin_pr.png"
+    }
 }
