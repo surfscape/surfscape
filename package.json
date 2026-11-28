@@ -8,42 +8,45 @@
     "url": "https://github.com/surfscape/surfscape.git"
   },
   "scripts": {
-    "start": "rm -rf ./_site && eleventy --serve --watch",
-    "start-p": "rm -rf ./_site && BUILD_TYPE=production eleventy --serve --watch",
-    "start-d": "eleventy --serve",
+    "clean": "rm -rf ./_site ",
     "html-minify": "html-minifier-terser --config-file=.html-minifier.json --input-dir=_site --output-dir=_site --file-ext=html",
-    "build": "eleventy",
-    "build:prod": "cross-env BUILD_TYPE=production eleventy",
-    "debug": "cross-env DEBUG=Eleventy* eleventy --serve"
+    "start": "npm run clean && eleventy --serve --watch",
+    "start:prod": "BUILD_TYPE=production npm run start",
+    "build": "npm run clean && eleventy",
+    "build:prod": "BUILD_TYPE=production npm run build",
+    "debug": "npm run clean && DEBUG=Eleventy* npm run start"
   },
   "keywords": [
     "website",
-    "eleventy"
+    "eleventy",
+    "collective"
   ],
   "author": "The SurfScape Team",
   "license": "AGPL-3.0-only",
   "devDependencies": {
-    "@11ty/eleventy": "4.0.0-alpha.7",
-    "@11ty/eleventy-img": "6.0.1",
-    "@11ty/eleventy-navigation": "1.0.4",
-    "@11ty/eleventy-plugin-rss": "^2.0.4",
-    "autoprefixer": "^10.4.23",
-    "cross-env": "^7.0.3",
-    "cssnano": "^7.1.2",
-    "html-minifier-terser": "^7.2.0",
-    "luxon": "^3.7.2",
-    "markdown-it": "14.1.0",
-    "markdown-it-anchor": "^9.2.0",
-    "postcss": "^8.5.6",
-    "postcss-import": "^16.1.1",
-    "postcss-load-config": "^6.0.1"
+    "@11ty/eleventy": "4.0.0-alpha.12",
+    "@11ty/eleventy-img": "7.1.1",
+    "@11ty/eleventy-navigation": "1.0.5",
+    "@11ty/eleventy-plugin-rss": "3.1.0",
+    "autoprefixer": "10.7.0",
+    "cssnano": "9.9.0",
+    "html-minifier-terser": "7.2.0",
+    "luxon": "3.7.2",
+    "markdown-it": "15.0.3",
+    "markdown-it-anchor": "10.1.0",
+    "postcss": "8.5.34",
+    "postcss-import": "17.0.1",
+    "postcss-load-config": "6.0.1"
   },
   "dependencies": {
-    "@cloudflare/kv-asset-handler": "^0.4.2",
-    "@grimlink/eleventy-plugin-lucide-icons": "^2.1.11",
-    "@uncenter/eleventy-plugin-toc": "^2.1.2",
-    "eleventy-plugin-icons": "^4.5.7",
-    "lucide-static": "^0.509.0",
-    "simple-icons": "^14.15.0"
+    "@cloudflare/kv-asset-handler": "0.5.1",
+    "@grimlink/eleventy-plugin-lucide-icons": "2.2.4",
+    "@uncenter/eleventy-plugin-toc": "2.1.2",
+    "eleventy-plugin-icons": "4.6.0",
+    "lucide-static": "1.83.0",
+    "simple-icons": "16.38.1"
+  },
+  "allowScripts": {
+    "sharp@0.33.5": true
   }
 }
